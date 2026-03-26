@@ -208,8 +208,8 @@
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ resume: resumeText, jobDesc })
             });
-
             const data = await response.json();
+            console.log(data);
 
             // Animate and update score
             const scoreCircle = document.getElementById('score-circle');

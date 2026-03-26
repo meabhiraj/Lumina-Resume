@@ -12,10 +12,10 @@ app.use(bodyParser.urlencoded({ extended: true }));
 
 
 // ✅ STEP 4 (Test Query)
-db.query("SELECT * FROM users", (err, result) => {
-  if (err) throw err;
-  console.log("Users:", result);
-});
+// db.query("SELECT * FROM users", (err, result) => {
+//   if (err) throw err;
+//   console.log("Users:", result);
+// });
 
 
 // ✅ STEP 5 (Login API)
@@ -25,9 +25,9 @@ app.post("/login", (req, res) => {
   const sql = "SELECT * FROM users WHERE email=? AND password=?";
 
   db.query(sql, [email, password], (err, result) => {
-    if (err) throw err;
+ console.log(result)
 
-    if (result.length > 0) {
+    if (result?.length > 0) {
       res.json({ message: "Login Successful" });
     } else {
       res.json({ message: "Invalid Credentials" });
@@ -78,7 +78,8 @@ app.post('/ats-score', (req, res) => {
         // Data Science & ML
         'pandas', 'numpy', 'scikit-learn', 'tensorflow', 'pytorch', 'keras', 'matplotlib', 'seaborn', 'r', 'spark', 'hadoop',
         // Other
-        'api', 'rest', 'graphql', 'json', 'xml', 'oauth', 'jwt', 'websockets', 'linux', 'unix', 'windows server', 'bash', 'powershell'
+        'api', 'rest', 'graphql', 'json', 'xml', 'oauth', 'jwt', 'websockets', 'linux', 'unix', 'windows server', 'bash', 'powershell',
+        "Cyber security"
     ];
     const softSkills = [
         'communication', 'teamwork', 'problem-solving', 'leadership', 'adaptability', 'creativity', 'work ethic', 'time management', 'critical thinking',
@@ -97,12 +98,18 @@ app.post('/ats-score', (req, res) => {
     const resumeLower = resume.toLowerCase();
 
     // Find which of our defined skills are present in the job description.
+    // const jobSkills = allDefinedSkills.filter(skill => {
+    //     // Use a regex with word boundaries to match whole words/phrases only.
+    //     // This prevents "art" from matching "artificial".
+    //     const regex = new RegExp(`\\b${skill.replace('.', '\\.')}\\b`, 'i');
+    //     return regex.test(jobDescLower);
+    // });
+
     const jobSkills = allDefinedSkills.filter(skill => {
-        // Use a regex with word boundaries to match whole words/phrases only.
-        // This prevents "art" from matching "artificial".
-        const regex = new RegExp(`\\b${skill.replace('.', '\\.')}\\b`, 'i');
-        return regex.test(jobDescLower);
-    });
+    const escapedSkill = skill.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const regex = new RegExp(`\\b${escapedSkill}\\b`, 'i');
+    return regex.test(jobDescLower);
+});
     
     let userScore = 0;
     let maxScore = 0;
