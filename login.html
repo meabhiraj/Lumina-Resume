@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Lumina Resume</title>
+    <link rel="stylesheet" href="ats-checker.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #f5f6fa 0%, #e9e6f7 100%);
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Inter', Arial, sans-serif;
+        }
+        .login-container {
+            max-width: 400px;
+            margin: 48px auto;
+            background: #fff;
+            border-radius: 24px;
+            box-shadow: 0 8px 32px rgba(44, 62, 80, 0.08);
+            padding: 40px;
+            text-align: center;
+        }
+        .login-title {
+            color: #1a1a1a;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .login-subtitle {
+            font-size: 1rem;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+        .input-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+        .input-label {
+            font-size: 0.9rem;
+            color: #333;
+            margin-bottom: 0.5rem;
+            display: block;
+            font-weight: 600;
+        }
+        .input-field {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            background: #fff;
+            box-sizing: border-box;
+        }
+        .forgot-link {
+            display: block;
+            text-align: right;
+            font-size: 0.9rem;
+            color: #5f2eea;
+            text-decoration: none;
+            margin-top: 0.5rem;
+        }
+        .sign-in-btn {
+            width: 100%;
+            background: #5f2eea;
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            padding: 13px 0;
+            margin-top: 1rem;
+            margin-bottom: 1.5rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .sign-in-btn:hover {
+            background: #4d24c4;
+        }
+        .divider {
+            margin: 1.5rem 0;
+            border: none;
+            border-top: 1px solid #ececec;
+            position: relative;
+        }
+        .divider-text {
+            position: absolute;
+            left: 50%;
+            top: -11px;
+            background: #fff;
+            padding: 0 10px;
+            color: #aaa;
+            font-size: 0.9rem;
+            transform: translateX(-50%);
+        }
+        .social-btns {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+        .social-btn {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 10px 0;
+            font-size: 1rem;
+            color: #222;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+        .social-btn:hover {
+            background: #f7f7f7;
+        }
+        .social-btn img {
+            width: 20px;
+            height: 20px;
+        }
+        .signup-link {
+            color: #5f2eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .bottom-bar {
+            margin-top: 2rem;
+            text-align: center;
+            color: #888;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-title">Lumina</div>
+        <div class="login-subtitle">Welcome back</div>
+        <form>
+            <div class="input-group">
+                <label class="input-label" for="email">Email</label>
+                <input class="input-field" type="email" id="email" name="email" placeholder="Enter your email" required>
+            </div>
+            <div class="input-group">
+                <label class="input-label" for="password">Password</label>
+                <input class="input-field" type="password" id="password" name="password" placeholder="Enter your password" required>
+                <a class="forgot-link" href="#">Forgot password?</a>
+            </div>
+            <button class="sign-in-btn" type="submit">Log in</button>
+        </form>
+        <div class="divider"><span class="divider-text">Or log in with</span></div>
+        <div class="social-btns">
+            <button class="social-btn" type="button"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg" alt="Google"> Google</button>
+            <button class="social-btn" type="button"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" alt="Apple"> Apple</button>
+        </div>
+        <div class="bottom-bar">
+            Don't have an account? <a class="signup-link" href="register.html">Sign up</a>
+        </div>
+    </div>
+    <script>
+        document.querySelector('form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            const response = await fetch('http://localhost:3000/login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ email, password }) 
+            });
+
+            const data = await response.json();
+            alert(data.message);
+            if (data.message === 'Login Successful') {
+                localStorage.setItem('isLoggedIn', 'true');
+                localStorage.setItem('userEmail', email); // Store user's email
+                window.location.href = 'dashboard.html';
+            }
+        });
+    </script>
+</body>
+</html>

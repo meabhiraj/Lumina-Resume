@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses - Lumina Resume</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="courses.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Lumina Resume</div>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="resume-builder.html">Resume Builder</a></li>
+                <li><a href="ats-checker.html">ATS Checker</a></li>
+                <li><a href="courses.html" class="active">Courses</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+            </ul>
+            <div class="auth-buttons">
+                
+                <a href="resume-builder.html" class="btn get-started">Get Started</a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="courses-container">
+        <aside class="filter-sidebar">
+            <div class="filter-group">
+                <h4>Expertise Level</h4>
+                <label><input type="radio" name="expertise" value="beginner"> Beginner</label>
+                <label><input type="radio" name="expertise" value="intermediate" checked> Intermediate</label>
+                <label><input type="radio" name="expertise" value="advanced"> Advanced</label>
+            </div>
+            <div class="filter-group">
+                <h4>Categories</h4>
+                <div class="category-tags">
+                    <button class="active">Resume</button>
+                    <button>Interview</button>
+                    <button>AI Tools</button>
+                    <button>Job Search</button>
+                </div>
+            </div>
+            <div class="curated-for-you">
+                <h5>Curated for you</h5>
+                <p>Personalized resource lists based on your career goals.</p>
+            </div>
+        </aside>
+
+        <main class="resources-main">
+            <div class="resources-header">
+                <div>
+                    <h2>Curated Career Resources</h2>
+                    <p>Hand-picked resources from the web's best educators to help you land your dream job.</p>
+                </div>
+                <div class="sort-dropdown">
+                    <select>
+                        <option>Most Popular</option>
+                        <option>Newest</option>
+                        <option>Highest Rated</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="resources-grid">
+                <div class="resource-card large-card">
+                    <div class="card-image">
+                        <img src="img/course-youtube.png" alt="Laptop on a desk">
+                        <span class="platform-tag youtube">YOUTUBE</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="rating">
+                            <span>&#9733;&#9733;&#9733;&#9733;&#9733;</span> 4.9 (Essential View)
+                        </div>
+                        <h3>The Art of High-Performance Resume Writing</h3>
+                        <p>Master the secret frameworks used by top consultants to land interviews at Google, Meta, and McKinsey. A comprehensive deep-dive into...</p>
+                        <div class="card-footer">
+                            <span class="author">CareerCoach TV</span>
+                            <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" class="btn-youtube">View on YouTube</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="card-image">
+                        <img src="img/course-coursera.png" alt="Woman smiling">
+                        <span class="platform-tag coursera">COURSERA</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>Interview Prep: Behavioral Mastery</h3>
+                        <p>A structured specialization focused on STAR method responses and cultural fit alignment.</p>
+                        <div class="card-footer">
+                            <span class="course-type">GUIDED COURSE</span>
+                            <a href="https://www.coursera.org/professional-certificates/google-ux-design" target="_blank" class="btn-coursera">Go to Coursera</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="card-image">
+                        <img src="img/course-linkedin.png" alt="AI Chip">
+                        <span class="platform-tag linkedin">LINKEDIN LEARNING</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>Leveraging AI Tools for Job Search</h3>
+                        <p>Optimize your profile and application process using the latest generative AI tools and plugins.</p>
+                        <div class="card-footer">
+                            <span class="course-type">EXPERT INSIGHTS</span>
+                            <a href="https://www.linkedin.com/learning/topics/artificial-intelligence-2" target="_blank" class="btn-linkedin">Go to LinkedIn</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="card-image">
+                        <img src="img/course-google.png" alt="Google logo">
+                        <span class="platform-tag google">GOOGLE</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>Google Project Management Certificate</h3>
+                        <p>Launch your career in project management. Build job-ready skills in less than six months.</p>
+                        <div class="card-footer">
+                            <span class="course-type">PROFESSIONAL CERTIFICATE</span>
+                            <a href="https://www.coursera.org/professional-certificates/google-project-management" target="_blank" class="btn-google">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="card-image">
+                        <img src="img/course-udemy.png" alt="Code on a screen">
+                        <span class="platform-tag udemy">UDEMY</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>The Complete 2024 Web Development Bootcamp</h3>
+                        <p>Become a Full-Stack Web Developer with just one course. HTML, CSS, Javascript, Node, React, and more!</p>
+                        <div class="card-footer">
+                            <span class="course-type">BESTSELLER COURSE</span>
+                            <a href="https://www.udemy.com/course/the-complete-web-development-bootcamp/" target="_blank" class="btn-udemy">Go to Udemy</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="card-image">
+                        <img src="img/course-youtube-2.png" alt="Person presenting">
+                        <span class="platform-tag youtube">YOUTUBE</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>Nail Your Technical Interview</h3>
+                        <p>A deep dive into data structures and algorithms, with practical tips for whiteboard interviews.</p>
+                        <div class="card-footer">
+                            <span class="author">TechLead</span>
+                            <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" class="btn-youtube">View on YouTube</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <section class="curation-works">
+        <h2>How Our Curation Works</h2>
+        <div class="curation-steps">
+            <div class="step-card">
+                <div class="step-icon"><img src="img/icon-discovery.png" alt=""></div>
+                <h4>Expert Discovery</h4>
+                <p>Our team of career consultants scans thousands of videos and courses across the web daily.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-icon"><img src="img/icon-vetting.png" alt=""></div>
+                <h4>Quality Vetting</h4>
+                <p>We evaluate resources based on accuracy, relevance, and student feedback to ensure only the best make it here.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-icon"><img src="img/icon-insights.png" alt=""></div>
+                <h4>Fresh Insights</h4>
+                <p>Job markets move fast. We regularly update our list to include the newest AI tools and hiring trends.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+             <div class="footer-logo">
+                <h3>Lumina Resume</h3>
+            </div>
+            <div class="footer-links">
+                <a href="#">PRIVACY POLICY</a>
+                <a href="#">TERMS OF SERVICE</a>
+                <a href="#">HELP CENTER</a>
+                <a href="#">CONTACT US</a>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2024 LUMINA RESUME. THE DIGITAL TAILOR.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const resourcesGrid = document.querySelector('.resources-grid');
+
+            fetch('http://localhost:3000/api/courses')
+                .then(response => response.json())
+                .then(courses => {
+                    resourcesGrid.innerHTML = ''; // Clear existing static content
+                    for (const skill in courses) {
+                        courses[skill].forEach(course => {
+                            const card = document.createElement('div');
+                            card.className = 'resource-card';
+                            
+                            let platformClass = course.source.toLowerCase();
+                            let videoId = '';
+                            if (platformClass === 'youtube') {
+                                try {
+                                    const url = new URL(course.url);
+                                    videoId = url.searchParams.get('v');
+                                } catch (e) { console.error('Invalid youtube url', course.url); }
+                            }
+
+                            card.innerHTML = `
+                                <div class="card-image">
+                                    <img src="${videoId ? `https://img.youtube.com/vi/${videoId}/hqdefault.jpg` : `img/course-${platformClass}.png`}" alt="${course.title}">
+                                    <span class="platform-tag ${platformClass}">${course.source.toUpperCase()}</span>
+                                </div>
+                                <div class="card-content">
+                                    <h3>${course.title}</h3>
+                                    <div class="card-footer">
+                                        <a href="${course.url}" target="_blank" class="btn-${platformClass}">View on ${course.source}</a>
+                                    </div>
+                                </div>
+                            `;
+                            resourcesGrid.appendChild(card);
+                        });
+                    }
+                })
+                .catch(error => {
+                    console.error('Error fetching courses:', error);
+                    resourcesGrid.innerHTML = '<p>Could not load courses. Please try again later.</p>';
+                });
+        });
+    </script>
+
+</body>
+</html>

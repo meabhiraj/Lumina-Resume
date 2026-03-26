@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Lumina Resume</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Lumina Resume</div>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="resume-builder.html">Resume Builder</a></li>
+                <li><a href="ats-checker.html">ATS Checker</a></li>
+                <li><a href="courses.html">Courses</a></li>
+                <li><a href="dashboard.html" class="active">Dashboard</a></li>
+            </ul>
+            <div class="auth-buttons">
+                <input type="search" placeholder="Search resources..." class="search-bar">
+                <div class="profile-icon"></div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="workspace-info">
+                <p>My Workspace</p>
+                <span>Last updated 2m ago</span>
+            </div>
+            <nav class="dashboard-nav">
+                <ul>
+                    <li><a href="#"><img src="img/icon-editor.png" alt=""> Editor</a></li>
+                    <li><a href="#"><img src="img/icon-templates.png" alt=""> Templates</a></li>
+                    <li><a href="#"><img src="img/icon-ai-assistant.png" alt=""> AI Assistant</a></li>
+                    <li><a href="#"><img src="img/icon-history.png" alt=""> History</a></li>
+                    <li><a href="#"><img src="img/icon-settings.png" alt=""> Settings</a></li>
+                </ul>
+            </nav>
+            <button class="export-btn">EXPORT PDF</button>
+        </aside>
+
+        <main class="dashboard-main">
+            <section class="main-grid">
+                <div class="grid-item score-card">
+                    <div class="card-header">
+                        <h3>Job Readiness Score</h3>
+                        <span class="score-change">+12%</span>
+                    </div>
+                    <p>You're in the top 15% of applicants this month.</p>
+                    <div class="score-display">
+                        <div class="score-circle">
+                            <span class="score-number">85</span>
+                            <span class="score-label">CURRENT INDEX</span>
+                        </div>
+                        <div class="score-graph">
+                            <img src="img/score-graph.png" alt="Score graph">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-item ai-optimization-card">
+                    <div class="ai-icon"><img src="img/icon-ai-white.png" alt=""></div>
+                    <h4>AI Resume Optimization</h4>
+                    <p>Let Lumina's AI rewrite your bullet points for higher ATS rankings.</p>
+                    <button>Start Audit</button>
+                </div>
+
+                <div class="grid-item profile-card">
+                    <img src="img/profile-pic.png" alt="Alex Rivers" class="profile-pic">
+                    <h4>Alex Rivers</h4>
+                    <p>Product Designer Candidate</p>
+                    <div class="profile-stats">
+                        <div>
+                            <span>14</span>
+                            <p>APPLICATIONS</p>
+                        </div>
+                        <div>
+                            <span>3</span>
+                            <p>INTERVIEWS</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="dashboard-columns">
+                <section class="saved-resumes">
+                    <div class="section-header">
+                        <h3>Saved Resumes</h3>
+                        <a href="#">View All</a>
+                    </div>
+                    <div class="resume-list">
+                        <div class="resume-item">
+                            <img src="img/resume-thumb1.png" alt="Resume thumbnail">
+                            <h4>Product Designer 2024</h4>
+                            <span class="tag-primary">PRIMARY</span>
+                            <p class="edit-date">Edited 4 hours ago</p>
+                        </div>
+                        <div class="resume-item">
+                            <img src="img/resume-thumb2.png" alt="Resume thumbnail">
+                            <h4>Software Engineer Role</h4>
+                            <p class="edit-date">Edited 2 days ago</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="ats-history">
+                    <div class="section-header">
+                        <h3>ATS History</h3>
+                    </div>
+                    <div class="history-list">
+                        <div class="history-item">
+                            <img src="img/icon-google-doc.png" alt="">
+                            <span>Google_SWE.pdf</span>
+                        </div>
+                        <div class="history-item">
+                            <img src="img/icon-stripe-doc.png" alt="">
+                            <span>Stripe_Design.pdf</span>
+                        </div>
+                        <div class="history-item">
+                            <img src="img/icon-meta-doc.png" alt="">
+                            <span>Meta_Product.pdf</span>
+                        </div>
+                    </div>
+                    <button class="run-check-btn">RUN NEW CHECK</button>
+                </section>
+            </div>
+
+             <section class="enrolled-courses">
+                <div class="section-header">
+                    <h3>Enrolled Courses</h3>
+                    <div class="carousel-nav">
+                        <button>&lt;</button>
+                        <button>&gt;</button>
+                    </div>
+                </div>
+                <div class="courses-list">
+                    <div class="course-item">
+                        <div class="course-icon"><img src="img/icon-interview.png" alt=""></div>
+                        <h4>Advanced Interview Strategies</h4>
+                        <p>Module 4 of 12</p>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 33%;"></div>
+                        </div>
+                        <span>33%</span>
+                    </div>
+                    <div class="course-item">
+                        <div class="course-icon"><img src="img/icon-portfolio.png" alt=""></div>
+                        <h4>Portfolio Design Mastery</h4>
+                        <p>Module 8 of 10</p>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 80%;"></div>
+                        </div>
+                        <span>80%</span>
+                    </div>
+                    <div class="course-item">
+                        <div class="course-icon"><img src="img/icon-coding.png" alt=""></div>
+                        <h4>Technical Coding Basics</h4>
+                        <p>Completed</p>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 100%;"></div>
+                        </div>
+                        <img src="img/icon-check.png" class="check-icon" alt="">
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <aside class="right-sidebar">
+             <div class="top-matches">
+                <h4>Top Career Matches</h4>
+                <ul>
+                    <li>
+                        <img src="img/icon-ux.png" alt="">
+                        <span>UI/UX Designer</span>
+                        <strong>98% Match</strong>
+                    </li>
+                    <li>
+                        <img src="img/icon-pm.png" alt="">
+                        <span>Product Manager</span>
+                        <strong>82% Match</strong>
+                    </li>
+                     <li>
+                        <img src="img/icon-growth.png" alt="">
+                        <span>Growth Analyst</span>
+                        <strong>71% Match</strong>
+                    </li>
+                </ul>
+            </div>
+            <div class="smart-suggestion">
+                 <h4>Smart Suggestion</h4>
+                 <p>"Adding 'Accessibility Testing' to your skills could increase search visibility by 14%."</p>
+            </div>
+        </aside>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+             <div class="footer-logo">
+                <h3>Lumina Resume</h3>
+            </div>
+            <div class="footer-links">
+                <a href="#">PRIVACY POLICY</a>
+                <a href="#">TERMS OF SERVICE</a>
+                <a href="#">HELP CENTER</a>
+                <a href="#">CONTACT US</a>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2024 LUMINA RESUME. THE DIGITAL TAILOR.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

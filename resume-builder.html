@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lumina Resume | Professional Resume Builder</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "secondary-dim": "#6411d5",
+              "surface-tint": "#0050d4",
+              "error": "#b31b25",
+              "tertiary-dim": "#00557b",
+              "on-primary": "#f1f2ff",
+              "secondary-fixed": "#dcc9ff",
+              "surface-bright": "#f8f5ff",
+              "on-tertiary-fixed": "#001a29",
+              "surface-container-high": "#e0e0ff",
+              "surface": "#f8f5ff",
+              "primary-dim": "#0046bb",
+              "on-secondary-fixed-variant": "#6514d6",
+              "surface-container-low": "#f1efff",
+              "on-secondary": "#f8f0ff",
+              "inverse-primary": "#618bff",
+              "on-error-container": "#570008",
+              "error-dim": "#9f0519",
+              "surface-variant": "#d9daff",
+              "background": "#f8f5ff",
+              "on-surface-variant": "#555881",
+              "error-container": "#fb5151",
+              "secondary-container": "#dcc9ff",
+              "surface-container": "#e7e6ff",
+              "primary-container": "#7b9cff",
+              "on-tertiary": "#e9f4ff",
+              "on-primary-fixed-variant": "#00266e",
+              "on-background": "#282b51",
+              "tertiary-fixed-dim": "#25adf1",
+              "tertiary-container": "#40bbff",
+              "inverse-on-surface": "#9799c6",
+              "primary": "#0050d4",
+              "on-secondary-fixed": "#430097",
+              "tertiary-fixed": "#40bbff",
+              "surface-dim": "#cfd1ff",
+              "on-tertiary-fixed-variant": "#003d5a",
+              "on-primary-fixed": "#000000",
+              "outline-variant": "#a7aad7",
+              "outline": "#71749e",
+              "secondary-fixed-dim": "#d0b8ff",
+              "secondary": "#702ae1",
+              "on-error": "#ffefee",
+              "primary-fixed": "#7b9cff",
+              "inverse-surface": "#06092f",
+              "tertiary": "#00628c",
+              "on-surface": "#282b51",
+              "on-secondary-container": "#5b00c7",
+              "surface-container-highest": "#d9daff",
+              "primary-fixed-dim": "#658eff",
+              "on-tertiary-container": "#00344d",
+              "surface-container-lowest": "#ffffff",
+              "on-primary-container": "#001e5a"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #resume-preview-content, #resume-preview-content * {
+                visibility: visible;
+            }
+            #resume-preview-content {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+                transform: scale(1);
+            }
+            #resume-preview-content > div {
+                margin: 0;
+                border: none;
+                box-shadow: none;
+                width: 100%;
+                height: 100%;
+                border-radius: 0;
+            }
+            main {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body selection:bg-primary-container/30">
+<!-- Top Navigation Bar -->
+<nav class="w-full sticky top-0 z-50 bg-[#f8f5ff] dark:bg-slate-950/80 backdrop-blur-xl shadow-[0_32px_64px_rgba(40,43,81,0.04)] font-headline antialiased">
+<div class="flex justify-between items-center max-w-[1440px] mx-auto px-8 h-20">
+<div class="text-2xl font-bold bg-gradient-to-r from-[#0050d4] to-[#702ae1] bg-clip-text text-transparent">
+                Lumina Resume
+            </div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-[#555881] dark:text-slate-400 font-medium hover:text-[#0050d4] transition-colors" href="index.html">Home</a>
+<a class="text-[#0050d4] dark:text-blue-400 font-bold border-b-2 border-[#0050d4] pb-1" href="resume-builder.html">Resume Builder</a>
+<a class="text-[#555881] dark:text-slate-400 font-medium hover:text-[#0050d4] transition-colors" href="ats-checker.html">ATS Checker</a>
+<a class="text-[#555881] dark:text-slate-400 font-medium hover:text-[#0050d4] transition-colors" href="courses.html">Courses</a>
+<a class="text-[#555881] dark:text-slate-400 font-medium hover:text-[#0050d4] transition-colors" href="dashboard.html">Dashboard</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="px-6 py-2.5 rounded-full text-primary font-semibold hover:bg-blue-50/50 transition-all duration-300 active:scale-[0.98]">Sign In</button>
+<button class="px-8 py-2.5 rounded-full bg-gradient-to-r from-primary to-secondary text-on-primary font-bold shadow-lg shadow-primary/20 hover:opacity-90 transition-all active:scale-[0.98]">Get Started</button>
+</div>
+</div>
+<div class="bg-[#e7e6ff] dark:bg-slate-800 h-[1px] w-full"></div>
+</nav>
+<main class="flex h-[calc(100vh-80px)] overflow-hidden">
+<!-- Left Side: Side Nav & Forms -->
+<aside class="h-screen w-64 bg-[#f1efff] dark:bg-slate-900 flex flex-col py-6 gap-2 font-inter text-sm flex-shrink-0">
+<div class="px-6 mb-6">
+<div class="flex items-center gap-3 mb-1">
+<div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">edit_note</span>
+</div>
+<div>
+<h3 class="font-bold text-on-background">Resume Draft</h3>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-wider">Last edited 2m ago</p>
+</div>
+</div>
+</div>
+<nav class="flex-grow space-y-1">
+<div class="bg-white dark:bg-slate-800 text-[#0050d4] dark:text-blue-300 rounded-xl shadow-sm font-semibold mx-2 px-4 py-3 flex items-center gap-3 transition-transform duration-200 hover:translate-x-1">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+                    Personal Info
+                </div>
+<div class="text-[#555881] dark:text-slate-500 hover:bg-[#e7e6ff] dark:hover:bg-slate-800 rounded-xl mx-2 px-4 py-3 flex items-center gap-3 transition-transform duration-200 hover:translate-x-1">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+                    Education
+                </div>
+<div class="text-[#555881] dark:text-slate-500 hover:bg-[#e7e6ff] dark:hover:bg-slate-800 rounded-xl mx-2 px-4 py-3 flex items-center gap-3 transition-transform duration-200 hover:translate-x-1">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+                    Skills
+                </div>
+<div class="text-[#555881] dark:text-slate-500 hover:bg-[#e7e6ff] dark:hover:bg-slate-800 rounded-xl mx-2 px-4 py-3 flex items-center gap-3 transition-transform duration-200 hover:translate-x-1">
+<span class="material-symbols-outlined" data-icon="work">work</span>
+                    Experience
+                </div>
+<div class="text-[#555881] dark:text-slate-500 hover:bg-[#e7e6ff] dark:hover:bg-slate-800 rounded-xl mx-2 px-4 py-3 flex items-center gap-3 transition-transform duration-200 hover:translate-x-1">
+<span class="material-symbols-outlined" data-icon="rocket_launch">rocket_launch</span>
+                    Projects
+                </div>
+</nav>
+<div class="px-4 mt-auto">
+<button id="export-pdf-btn" class="w-full py-4 rounded-xl bg-primary text-on-primary font-bold flex items-center justify-center gap-2 shadow-lg shadow-primary/10 active:bg-white/50">
+<span class="material-symbols-outlined">download</span>
+                    Export PDF
+                </button>
+</div>
+</aside>
+<!-- Main Form Canvas -->
+<section class="flex-grow bg-surface overflow-y-auto hide-scrollbar px-12 py-10">
+<div class="max-w-2xl mx-auto">
+
+<!-- Personal Info Section -->
+<div id="personal-info-section">
+<header class="mb-10">
+<h1 class="font-headline text-3xl font-extrabold text-on-background mb-2 tracking-tight">Personal Information</h1>
+<p class="text-on-surface-variant text-body-md">Fill in your contact details to help recruiters find you.</p>
+</header>
+<div class="grid grid-cols-2 gap-6">
+<div class="col-span-1">
+<label class="block text-label-sm font-semibold text-on-surface-variant mb-2 uppercase tracking-wider">First Name</label>
+<input id="first-name" class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3.5 text-on-background focus:ring-2 focus:ring-primary/20 focus:bg-surface-container-lowest transition-all" placeholder="e.g. Alexander" type="text"/>
+</div>
+<div class="col-span-1">
+<label class="block text-label-sm font-semibold text-on-surface-variant mb-2 uppercase tracking-wider">Last Name</label>
+<input id="last-name" class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3.5 text-on-background focus:ring-2 focus:ring-primary/20 focus:bg-surface-container-lowest transition-all" placeholder="e.g. Hamilton" type="text"/>
+</div>
+<div class="col-span-2">
+<label class="block text-label-sm font-semibold text-on-surface-variant mb-2 uppercase tracking-wider">Professional Summary</label>
+<textarea id="summary" class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3.5 text-on-background focus:ring-2 focus:ring-primary/20 focus:bg-surface-container-lowest transition-all" placeholder="Briefly describe your career goals and key achievements..." rows="4"></textarea>
+</div>
+<div class="col-span-1">
+<label class="block text-label-sm font-semibold text-on-surface-variant mb-2 uppercase tracking-wider">Email Address</label>
+<input id="email" class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3.5 text-on-background focus:ring-2 focus:ring-primary/20 focus:bg-surface-container-lowest transition-all" placeholder="alex.h@lumina.com" type="email"/>
+</div>
+<div class="col-span-1">
+<label class="block text-label-sm font-semibold text-on-surface-variant mb-2 uppercase tracking-wider">Phone Number</label>
+<input id="phone" class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3.5 text-on-background focus:ring-2 focus:ring-primary/20 focus:bg-surface-container-lowest transition-all" placeholder="+1 (555) 000-0000" type="tel"/>
+</div>
+<div class="col-span-2">
+<label class="block text-label-sm font-semibold text-on-surface-variant mb-2 uppercase tracking-wider">LinkedIn Profile (Optional)</label>
+<input id="linkedin" class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3.5 text-on-background focus:ring-2 focus:ring-primary/20 focus:bg-surface-container-lowest transition-all" placeholder="linkedin.com/in/alexanderhamilton" type="url"/>
+</div>
+</div>
+</div>
+
+<!-- Education Section -->
+<div id="education-section" style="display: none;">
+<header class="mb-10">
+<h1 class="font-headline text-3xl font-extrabold text-on-background mb-2 tracking-tight">Education</h1>
+<p class="text-on-surface-variant text-body-md">Add your academic background.</p>
+</header>
+<div class="grid grid-cols-2 gap-6">
+<div class="col-span-2">
+<label class="block text-label-sm font-semibold text-on-surface-variant mb-2 uppercase tracking-wider">School Name</label>
+<input id="school-name" class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3.5 text-on-background focus:ring-2 focus:ring-primary/20 focus:bg-surface-container-lowest transition-all" placeholder="e.g. King's College" type="text"/>
+</div>
+<div class="col-span-1">
+<label class="block text-label-sm font-semibold text-on-surface-variant mb-2 uppercase tracking-wider">Degree</label>
+<input id="degree" class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3.5 text-on-background focus:ring-2 focus:ring-primary/20 focus:bg-surface-container-lowest transition-all" placeholder="e.g. B.S." type="text"/>
+</div>
+<div class="col-span-1">
+<label class="block text-label-sm font-semibold text-on-surface-variant mb-2 uppercase tracking-wider">Field of Study</label>
+<input id="field-of-study" class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3.5 text-on-background focus:ring-2 focus:ring-primary/20 focus:bg-surface-container-lowest transition-all" placeholder="e.g. Economics" type="text"/>
+</div>
+<div class="col-span-1">
+<label class="block text-label-sm font-semibold text-on-surface-variant mb-2 uppercase tracking-wider">Graduation Year</label>
+<input id="grad-year" class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3.5 text-on-background focus:ring-2 focus:ring-primary/20 focus:bg-surface-container-lowest transition-all" placeholder="2021" type="text"/>
+</div>
+<div class="col-span-1">
+<label class="block text-label-sm font-semibold text-on-surface-variant mb-2 uppercase tracking-wider">GPA</label>
+<input id="gpa" class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3.5 text-on-background focus:ring-2 focus:ring-primary/20 focus:bg-surface-container-lowest transition-all" placeholder="3.9" type="text"/>
+</div>
+</div>
+</div>
+
+<!-- Skills Section -->
+<div id="skills-section" style="display: none;">
+<header class="mb-10">
+<h1 class="font-headline text-3xl font-extrabold text-on-background mb-2 tracking-tight">Skills</h1>
+<p class="text-on-surface-variant text-body-md">Add your technical and soft skills.</p>
+</header>
+<div class="mb-6">
+<label class="block text-label-sm font-semibold text-on-surface-variant mb-2 uppercase tracking-wider">Add Skill</label>
+<div class="flex gap-2">
+<input id="skill-input" class="flex-grow bg-surface-container-low border-none rounded-xl px-4 py-3.5 text-on-background focus:ring-2 focus:ring-primary/20 focus:bg-surface-container-lowest transition-all" placeholder="e.g. Python" type="text"/>
+<button id="add-tech-skill" class="px-6 py-3.5 bg-primary text-on-primary font-bold rounded-xl shadow-lg shadow-primary/20 active:scale-95 transition-all">Add</button>
+</div>
+</div>
+<div id="tech-skills-container" class="flex flex-wrap gap-2">
+<!-- Skills will be added here dynamically -->
+</div>
+</div>
+
+<!-- Experience Section -->
+<div id="experience-section" style="display: none;">
+<header class="mb-10">
+<h1 class="font-headline text-3xl font-extrabold text-on-background mb-2 tracking-tight">Experience</h1>
+<p class="text-on-surface-variant text-body-md">Add your professional experience.</p>
+</header>
+<form id="experience-form">
+<div class="experience-item mb-8 border-b border-surface-container-high pb-8">
+<div class="grid grid-cols-2 gap-6">
+<div class="col-span-1">
+<label class="block text-label-sm font-semibold text-on-surface-variant mb-2 uppercase tracking-wider">Job Title</label>
+<input class="job-title w-full bg-surface-container-low border-none rounded-xl px-4 py-3.5 text-on-background focus:ring-2 focus:ring-primary/20 focus:bg-surface-container-lowest transition-all" placeholder="e.g. Analyst" type="text"/>
+</div>
+<div class="col-span-1">
+<label class="block text-label-sm font-semibold text-on-surface-variant mb-2 uppercase tracking-wider">Company</label>
+<input class="company w-full bg-surface-container-low border-none rounded-xl px-4 py-3.5 text-on-background focus:ring-2 focus:ring-primary/20 focus:bg-surface-container-lowest transition-all" placeholder="e.g. Treasury Dept" type="text"/>
+</div>
+<div class="col-span-1">
+<label class="block text-label-sm font-semibold text-on-surface-variant mb-2 uppercase tracking-wider">Start Date</label>
+<input class="job-start w-full bg-surface-container-low border-none rounded-xl px-4 py-3.5 text-on-background focus:ring-2 focus:ring-primary/20 focus:bg-surface-container-lowest transition-all" type="text" placeholder="2021"/>
+</div>
+<div class="col-span-1">
+<label class="block text-label-sm font-semibold text-on-surface-variant mb-2 uppercase tracking-wider">End Date</label>
+<input class="job-end w-full bg-surface-container-low border-none rounded-xl px-4 py-3.5 text-on-background focus:ring-2 focus:ring-primary/20 focus:bg-surface-container-lowest transition-all" type="text" placeholder="Present"/>
+</div>
+<div class="col-span-1">
+<label class="block text-label-sm font-semibold text-on-surface-variant mb-2 uppercase tracking-wider">Location</label>
+<input class="job-location w-full bg-surface-container-low border-none rounded-xl px-4 py-3.5 text-on-background focus:ring-2 focus:ring-primary/20 focus:bg-surface-container-lowest transition-all" placeholder="New York" type="text"/>
+</div>
+<div class="col-span-2">
+<label class="block text-label-sm font-semibold text-on-surface-variant mb-2 uppercase tracking-wider">Description</label>
+<textarea class="job-description w-full bg-surface-container-low border-none rounded-xl px-4 py-3.5 text-on-background focus:ring-2 focus:ring-primary/20 focus:bg-surface-container-lowest transition-all" rows="3" placeholder="Describe your responsibilities..."></textarea>
+</div>
+</div>
+</div>
+</form>
+<button id="add-position-btn" class="w-full py-3 bg-surface-container-high text-primary font-bold rounded-xl border-2 border-dashed border-primary/30 hover:bg-primary/5 transition-colors">+ Add Another Position</button>
+</div>
+
+<!-- Projects Section -->
+<div id="projects-section" style="display: none;">
+<header class="mb-10">
+<h1 class="font-headline text-3xl font-extrabold text-on-background mb-2 tracking-tight">Projects</h1>
+<p class="text-on-surface-variant text-body-md">Showcase your key projects.</p>
+</header>
+<form id="projects-form">
+<div class="project-item mb-8 border-b border-surface-container-high pb-8">
+<div class="grid grid-cols-2 gap-6">
+<div class="col-span-2">
+<label class="block text-label-sm font-semibold text-on-surface-variant mb-2 uppercase tracking-wider">Project Title</label>
+<input class="project-title w-full bg-surface-container-low border-none rounded-xl px-4 py-3.5 text-on-background focus:ring-2 focus:ring-primary/20 focus:bg-surface-container-lowest transition-all" placeholder="e.g. Portfolio Website" type="text"/>
+</div>
+<div class="col-span-1">
+<label class="block text-label-sm font-semibold text-on-surface-variant mb-2 uppercase tracking-wider">Role</label>
+<input class="project-role w-full bg-surface-container-low border-none rounded-xl px-4 py-3.5 text-on-background focus:ring-2 focus:ring-primary/20 focus:bg-surface-container-lowest transition-all" placeholder="e.g. Lead Developer" type="text"/>
+</div>
+<div class="col-span-1">
+<label class="block text-label-sm font-semibold text-on-surface-variant mb-2 uppercase tracking-wider">Link</label>
+<input class="project-link w-full bg-surface-container-low border-none rounded-xl px-4 py-3.5 text-on-background focus:ring-2 focus:ring-primary/20 focus:bg-surface-container-lowest transition-all" placeholder="github.com/..." type="text"/>
+</div>
+<div class="col-span-2">
+<label class="block text-label-sm font-semibold text-on-surface-variant mb-2 uppercase tracking-wider">Description</label>
+<textarea class="project-description w-full bg-surface-container-low border-none rounded-xl px-4 py-3.5 text-on-background focus:ring-2 focus:ring-primary/20 focus:bg-surface-container-lowest transition-all" rows="3" placeholder="Describe the project..."></textarea>
+</div>
+</div>
+</div>
+</form>
+<button id="add-project-btn" class="w-full py-3 bg-surface-container-high text-primary font-bold rounded-xl border-2 border-dashed border-primary/30 hover:bg-primary/5 transition-colors">+ Add Another Project</button>
+</div>
+
+<!-- AI Suggestion Card -->
+<div class="mt-12 p-6 rounded-2xl bg-white/40 backdrop-blur-md border border-white/60 relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-1 h-full bg-secondary-container"></div>
+<div class="flex gap-4">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container flex-shrink-0">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">psychology</span>
+</div>
+<div>
+<h4 class="font-headline font-bold text-on-background mb-1">AI Recommendation</h4>
+<p class="text-body-md text-on-surface-variant leading-relaxed">Mentioning specific metrics like <span class="text-secondary font-semibold">"Increased efficiency by 20%"</span> can significantly boost your ATS score for mid-level roles.</p>
+</div>
+</div>
+</div>
+<div class="mt-12 flex justify-between items-center">
+<button class="discard-btn px-8 py-3 text-on-surface-variant font-semibold rounded-xl hover:bg-surface-container transition-colors">Discard Draft</button>
+<button id="next-section-btn" class="px-10 py-3 bg-primary text-on-primary font-bold rounded-xl shadow-lg shadow-primary/20 active:scale-95 transition-all">Next Section</button>
+</div>
+</div>
+</section>
+<!-- Right Side: Live Preview Pane -->
+<section class="w-[500px] bg-surface-container-highest flex-shrink-0 p-8 flex flex-col items-center overflow-y-auto">
+<div class="flex items-center justify-between w-full mb-6">
+<span class="text-label-sm font-bold text-on-surface-variant uppercase tracking-[0.2em]">Live Preview</span>
+<div class="flex gap-2">
+<button class="p-2 rounded-lg bg-white/80 text-on-surface shadow-sm hover:bg-white transition-all"><span class="material-symbols-outlined">zoom_in</span></button>
+<button class="p-2 rounded-lg bg-white/80 text-on-surface shadow-sm hover:bg-white transition-all"><span class="material-symbols-outlined">zoom_out</span></button>
+</div>
+</div>
+<!-- Resume Sheet -->
+<div id="resume-preview-content" class="w-full flex justify-center">
+    <div class="w-full bg-white shadow-2xl rounded-sm aspect-[1/1.41] p-10 flex flex-col gap-6 transform origin-top scale-95 origin-top transition-transform">
+<header class="border-b-[3px] border-primary pb-4">
+<h2 id="preview-name" class="text-2xl font-bold text-slate-900 tracking-tight"></h2>
+<div id="preview-contact" class="flex flex-wrap gap-x-4 gap-y-1 text-[10px] text-slate-500 font-medium mt-2">
+</div>
+</header>
+<section>
+<h3 class="text-xs font-extrabold text-primary mb-2 uppercase tracking-widest">Professional Summary</h3>
+<p id="preview-summary" class="text-[11px] text-slate-700 leading-relaxed"></p>
+</section>
+<section>
+<h3 class="text-xs font-extrabold text-primary mb-3 uppercase tracking-widest">Experience</h3>
+<div id="preview-experience" class="space-y-4">
+</div>
+</section>
+<section>
+<h3 class="text-xs font-extrabold text-primary mb-3 uppercase tracking-widest">Education</h3>
+<div id="preview-education" class="flex justify-between items-start">
+</div>
+</section>
+<section>
+<h3 class="text-xs font-extrabold text-primary mb-2 uppercase tracking-widest">Projects</h3>
+<div id="preview-projects" class="space-y-4">
+</div>
+</section>
+<section>
+<h3 class="text-xs font-extrabold text-primary mb-2 uppercase tracking-widest">Skills</h3>
+<div id="preview-skills" class="flex flex-wrap gap-2">
+</div>
+</section>
+</div>
+</div>
+<div class="mt-8 flex gap-4">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-green-500"></span>
+<span class="text-label-sm font-semibold">ATS Compatibility: 98%</span>
+</div>
+<button class="text-label-sm font-bold text-primary hover:underline" onclick="window.location.href='templates.html'">Change Template</button>
+</div>
+</section>
+</main>
+<footer class="w-full py-12 border-t border-[#a7aad7]/15 bg-[#f8f5ff] dark:bg-slate-950">
+<div class="flex flex-col items-center gap-6 max-w-7xl mx-auto px-8">
+<div class="font-manrope font-bold text-[#282b51] dark:text-slate-200">Lumina Resume</div>
+<div class="flex gap-8">
+<a class="font-inter text-xs tracking-wide uppercase text-[#555881] dark:text-slate-500 hover:text-[#0050d4] hover:underline transition-opacity" href="privacy-policy.html">Privacy Policy</a>
+<a class="font-inter text-xs tracking-wide uppercase text-[#555881] dark:text-slate-500 hover:text-[#0050d4] hover:underline transition-opacity" href="terms-of-service.html">Terms of Service</a>
+<a class="font-inter text-xs tracking-wide uppercase text-[#555881] dark:text-slate-500 hover:text-[#0050d4] hover:underline transition-opacity" href="help-center.html">Help Center</a>
+<a class="font-inter text-xs tracking-wide uppercase text-[#555881] dark:text-slate-500 hover:text-[#0050d4] hover:underline transition-opacity" href="contact-us.html">Contact Us</a>
+</div>
+<div class="text-[#555881] dark:text-slate-500 text-[10px] font-medium tracking-widest uppercase">
+                © 2024 Lumina Resume. The Digital Tailor.
+            </div>
+</div>
+</footer>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const navItems = document.querySelectorAll('aside nav > div');
+        const sections = {
+            'person': document.getElementById('personal-info-section'),
+            'school': document.getElementById('education-section'),
+            'psychology': document.getElementById('skills-section'),
+            'work': document.getElementById('experience-section'),
+            'rocket_launch': document.getElementById('projects-section'),
+        };
+        const sectionOrder = ['person', 'school', 'psychology', 'work', 'rocket_launch'];
+        let currentSectionIndex = 0;
+
+        function showSection(icon) {
+            // Toggle active styles for nav items
+            navItems.forEach(nav => {
+                const navIcon = nav.querySelector('.material-symbols-outlined').dataset.icon;
+                if (navIcon === icon) {
+                    nav.classList.add('bg-white', 'dark:bg-slate-800', 'text-[#0050d4]', 'dark:text-blue-300', 'font-semibold');
+                    nav.classList.remove('text-[#555881]', 'dark:text-slate-500', 'hover:bg-[#e7e6ff]', 'dark:hover:bg-slate-800');
+                } else {
+                    nav.classList.remove('bg-white', 'dark:bg-slate-800', 'text-[#0050d4]', 'dark:text-blue-300', 'font-semibold');
+                    nav.classList.add('text-[#555881]', 'dark:text-slate-500', 'hover:bg-[#e7e6ff]', 'dark:hover:bg-slate-800');
+                }
+            });
+
+            // Show/hide form sections
+            Object.values(sections).forEach(section => section.style.display = 'none');
+            if (sections[icon]) {
+                sections[icon].style.display = 'block';
+            }
+            
+            // Update button text
+            const nextBtn = document.getElementById('next-section-btn');
+            if (currentSectionIndex === sectionOrder.length - 1) {
+                nextBtn.textContent = 'Print / Save PDF';
+            } else {
+                nextBtn.textContent = 'Next Section';
+            }
+        }
+
+        // --- Section Navigation ---
+        navItems.forEach(item => {
+            item.addEventListener('click', (e) => {
+                const navButton = e.currentTarget;
+                const icon = navButton.querySelector('.material-symbols-outlined').dataset.icon;
+                currentSectionIndex = sectionOrder.indexOf(icon);
+                showSection(icon);
+            });
+        });
+
+        // --- Next Section Button ---
+        const nextSectionBtn = document.getElementById('next-section-btn');
+        nextSectionBtn.addEventListener('click', () => {
+            if (currentSectionIndex < sectionOrder.length - 1) {
+                currentSectionIndex++;
+                const nextIcon = sectionOrder[currentSectionIndex];
+                showSection(nextIcon);
+            } else {
+                // If on the last section, the button now acts as a print button
+                window.print();
+            }
+        });
+
+        // --- Live Preview ---
+        const resumePreview = document.getElementById('resume-preview-content');
+
+        // Personal Info
+        const firstNameInput = document.getElementById('first-name');
+        const lastNameInput = document.getElementById('last-name');
+        const summaryInput = document.getElementById('summary');
+        const emailInput = document.getElementById('email');
+        const phoneInput = document.getElementById('phone');
+        const linkedinInput = document.getElementById('linkedin');
+
+        const previewName = document.getElementById('preview-name');
+        const previewContact = document.getElementById('preview-contact');
+        const previewSummary = document.getElementById('preview-summary');
+
+        // Discard Draft
+        const discardBtns = document.querySelectorAll('.discard-btn');
+        discardBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                if(confirm('Are you sure you want to discard your changes?')) {
+                    location.reload();
+                }
+            });
+        });
+
+        function updatePersonalInfo() {
+            const firstName = firstNameInput.value.trim();
+            const lastName = lastNameInput.value.trim();
+            previewName.textContent = `${firstName} ${lastName}`.trim().toUpperCase() || '';
+            
+            const email = emailInput.value.trim();
+            const phone = phoneInput.value.trim();
+            const linkedin = linkedinInput.value.trim();
+
+            previewContact.innerHTML = '';
+            if (email) {
+                previewContact.innerHTML += `<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[12px]">mail</span> <span>${email}</span></span>`;
+            }
+            if (phone) {
+                previewContact.innerHTML += `<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[12px]">phone</span> <span>${phone}</span></span>`;
+            }
+            if (linkedin) {
+                previewContact.innerHTML += `<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[12px]">link</span> <span>${linkedin}</span></span>`;
+            }
+
+            previewSummary.textContent = summaryInput.value.trim() || '';
+        }
+
+        [firstNameInput, lastNameInput, summaryInput, emailInput, phoneInput, linkedinInput].forEach(input => {
+            input.addEventListener('input', updatePersonalInfo);
+        });
+
+        // Education
+        const schoolNameInput = document.getElementById('school-name');
+        const degreeInput = document.getElementById('degree');
+        const fieldOfStudyInput = document.getElementById('field-of-study');
+        const gradYearInput = document.getElementById('grad-year');
+        const gpaInput = document.getElementById('gpa');
+        const previewEducationContainer = document.getElementById('preview-education');
+
+        function updateEducationPreview() {
+            const school = schoolNameInput.value.trim();
+            const degree = degreeInput.value.trim();
+            const field = fieldOfStudyInput.value.trim();
+            const year = gradYearInput.value.trim();
+            const gpa = gpaInput.value.trim() || '';
+
+            if (school || degree || field || year || gpa) {
+                previewEducationContainer.innerHTML = `
+                    <div>
+                        <h4 class="text-[11px] font-bold text-slate-900">${degree ? `${degree} in ${field}` : ''}</h4>
+                        <p class="text-[10px] text-slate-600">${school}${gpa ? ` | GPA: ${gpa}` : ''}</p>
+                    </div>
+                    <span class="text-[9px] text-slate-500 font-bold uppercase">${year}</span>
+                `;
+            } else {
+                previewEducationContainer.innerHTML = '';
+            }
+        }
+
+        [schoolNameInput, degreeInput, fieldOfStudyInput, gradYearInput, gpaInput].forEach(input => {
+            input.addEventListener('input', updateEducationPreview);
+        });
+
+
+        // Skills
+        const skillInput = document.getElementById('skill-input');
+        const addSkillBtn = document.getElementById('add-tech-skill');
+        const techSkillsContainer = document.getElementById('tech-skills-container');
+        const previewSkillsContainer = document.getElementById('preview-skills');
+
+        function renderSkills(isInitial = false) {
+            const skills = Array.from(previewSkillsContainer.children).map(span => span.textContent);
+            
+            if (isInitial) {
+                 previewSkillsContainer.innerHTML = '';
+            }
+
+            // Update form view
+            techSkillsContainer.innerHTML = '';
+            skills.forEach(skill => {
+                const skillTag = document.createElement('div');
+                skillTag.className = 'flex items-center gap-2 bg-primary/10 text-primary text-sm font-semibold px-3 py-1.5 rounded-lg';
+                skillTag.innerHTML = `
+                    <span>${skill}</span>
+                    <button class="remove-skill-btn text-primary/50 hover:text-primary">&times;</button>
+                `;
+                techSkillsContainer.appendChild(skillTag);
+            });
+        }
+
+        addSkillBtn.addEventListener('click', () => {
+            const skill = skillInput.value.trim();
+            if (skill) {
+                const skillTag = document.createElement('span');
+                skillTag.className = 'px-2 py-0.5 bg-slate-100 text-slate-700 text-[9px] font-bold rounded';
+                skillTag.textContent = skill;
+                previewSkillsContainer.appendChild(skillTag);
+                skillInput.value = '';
+                renderSkills();
+            }
+        });
+
+        techSkillsContainer.addEventListener('click', (e) => {
+            if (e.target.classList.contains('remove-skill-btn')) {
+                const skillToRemove = e.target.previousElementSibling.textContent;
+                const skillTags = previewSkillsContainer.querySelectorAll('span');
+                skillTags.forEach(tag => {
+                    if (tag.textContent === skillToRemove) {
+                        tag.remove();
+                    }
+                });
+                renderSkills();
+            }
+        });
+
+        // Experience
+        const experienceForm = document.getElementById('experience-form');
+        const previewExperienceContainer = document.getElementById('preview-experience');
+
+        function updateExperiencePreview() {
+            previewExperienceContainer.innerHTML = '';
+            const experienceItems = experienceForm.querySelectorAll('.experience-item');
+            experienceItems.forEach(item => {
+                const title = item.querySelector('.job-title').value.trim() || '';
+                const company = item.querySelector('.company').value.trim() || '';
+                const start = item.querySelector('.job-start').value.trim() || '';
+                const end = item.querySelector('.job-end').value.trim() || '';
+                const location = item.querySelector('.job-location').value.trim() || '';
+                const description = item.querySelector('.job-description').value.trim() || '';
+
+                if (title || company) {
+                    const descriptionPoints = description.split('\n').filter(line => line.trim() !== '').map(line => `<li>${line}</li>`).join('');
+                    previewExperienceContainer.innerHTML += `
+                        <div>
+                            <div class="flex justify-between items-start">
+                                <h4 class="text-[11px] font-bold text-slate-900">${title}</h4>
+                                <span class="text-[9px] text-slate-500 font-bold uppercase">${start} &mdash; ${end}</span>
+                            </div>
+                            <p class="text-[10px] text-slate-600 font-medium italic mb-1">${company}${location ? ` | ${location}` : ''}</p>
+                            <ul class="text-[10px] text-slate-700 list-disc ml-4 space-y-1">
+                                ${descriptionPoints}
+                            </ul>
+                        </div>
+                    `;
+                }
+            });
+        }
+
+        function attachExperienceInputListeners() {
+             experienceForm.querySelectorAll('input, textarea').forEach(input => {
+                input.removeEventListener('input', updateExperiencePreview); // Avoid duplicates
+                input.addEventListener('input', updateExperiencePreview);
+            });
+        }
+        attachExperienceInputListeners(); // Initial call for existing fields
+       
+        // Projects
+        const projectsForm = document.getElementById('projects-form');
+        const previewProjectsContainer = document.getElementById('preview-projects');
+
+        function updateProjectsPreview() {
+            previewProjectsContainer.innerHTML = '';
+            const projectItems = projectsForm.querySelectorAll('.project-item');
+            projectItems.forEach(item => {
+                const title = item.querySelector('.project-title').value.trim() || '';
+                const role = item.querySelector('.project-role').value.trim() || '';
+                const link = item.querySelector('.project-link').value.trim() || '';
+                const description = item.querySelector('.project-description').value.trim() || '';
+
+                if (title) {
+                     const descriptionPoints = description.split('\n').filter(line => line.trim() !== '').map(line => `<li>${line}</li>`).join('');
+                    previewProjectsContainer.innerHTML += `
+                        <div>
+                            <div class="flex justify-between items-start">
+                                <h4 class="text-[11px] font-bold text-slate-900">${title}</h4>
+                                ${link ? `<a href="${link.startsWith('http') ? link : 'https://' + link}" target="_blank" class="text-[9px] text-primary font-bold uppercase hover:underline">View Project</a>` : ''}
+                            </div>
+                            <p class="text-[10px] text-slate-600 font-medium italic mb-1">${role}</p>
+                             <ul class="text-[10px] text-slate-700 list-disc ml-4 space-y-1">
+                                ${descriptionPoints}
+                            </ul>
+                        </div>
+                    `;
+                }
+            });
+        }
+
+        function attachProjectInputListeners() {
+            projectsForm.querySelectorAll('input, textarea').forEach(input => {
+                input.removeEventListener('input', updateProjectsPreview); // Avoid duplicates
+                input.addEventListener('input', updateProjectsPreview);
+            });
+        }
+        attachProjectInputListeners(); // Initial call for existing fields
+
+        // --- Save to Backend ---
+        function collectResumeData() {
+            const resumeData = {
+                personalInfo: {
+                    firstName: firstNameInput.value,
+                    lastName: lastNameInput.value,
+                    summary: summaryInput.value,
+                    email: emailInput.value,
+                    phone: phoneInput.value,
+                    linkedin: linkedinInput.value,
+                },
+                education: {
+                    school: schoolNameInput.value,
+                    degree: degreeInput.value,
+                    fieldOfStudy: fieldOfStudyInput.value,
+                    gradYear: gradYearInput.value,
+                    gpa: gpaInput.value,
+                },
+                skills: Array.from(previewSkillsContainer.children).map(span => span.textContent),
+                experience: Array.from(experienceForm.querySelectorAll('.experience-item')).map(item => ({
+                    title: item.querySelector('.job-title').value,
+                    company: item.querySelector('.company').value,
+                    start: item.querySelector('.job-start').value,
+                    end: item.querySelector('.job-end').value,
+                    location: item.querySelector('.job-location').value,
+                    description: item.querySelector('.job-description').value,
+                })),
+                projects: Array.from(projectsForm.querySelectorAll('.project-item')).map(item => ({
+                    title: item.querySelector('.project-title').value,
+                    role: item.querySelector('.project-role').value,
+                    link: item.querySelector('.project-link').value,
+                    description: item.querySelector('.project-description').value,
+                })),
+            };
+            return resumeData;
+        }
+
+        async function saveResumeData() {
+            const resumeData = collectResumeData();
+            const userId = localStorage.getItem('userEmail'); // Or a real user ID
+
+            if (!userId) {
+                console.error("User not logged in. Cannot save resume.");
+                return;
+            }
+
+            try {
+                const response = await fetch('http://localhost:3000/save-resume', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ userId, resumeData }),
+                });
+                const result = await response.json();
+                console.log(result.message);
+            } catch (error) {
+                console.error('Failed to save resume data:', error);
+            }
+        }
+
+        // Save data periodically or on significant changes
+        let saveTimeout;
+        document.querySelectorAll('input, textarea').forEach(input => {
+            input.addEventListener('input', () => {
+                clearTimeout(saveTimeout);
+                saveTimeout = setTimeout(saveResumeData, 2000); // Save 2 seconds after user stops typing
+            });
+        });
+        addSkillBtn.addEventListener('click', saveResumeData);
+        techSkillsContainer.addEventListener('click', saveResumeData);
+        addPositionBtn.addEventListener('click', saveResumeData);
+        addProjectBtn.addEventListener('click', saveResumeData);
+    });
+</script>
+</body></html>
